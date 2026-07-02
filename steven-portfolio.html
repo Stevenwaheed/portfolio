@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steven Waheed Saad — AI &amp; LLM Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e1a;
+    --bg-2:#0f1526;
+    --bg-3:#141b31;
+    --amber:#f2a93b;
+    --amber-soft:#f7c874;
+    --cyan:#4fd1c5;
+    --cyan-dim:#2c7a72;
+    --text:#edeef2;
+    --muted:#8a93a6;
+    --muted-2:#5b6377;
+    --line:rgba(237,238,242,0.09);
+    --line-strong:rgba(237,238,242,0.16);
+    --display:'Bricolage Grotesque',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79,209,197,0.10), transparent),
+      radial-gradient(ellipse 60% 40% at 85% 15%, rgba(242,169,59,0.08), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber);color:#1a1305;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
+
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.5;}
+  .stars span{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 4s ease-in-out infinite;}
+
+  @keyframes twinkle{0%,100%{opacity:0.15;}50%{opacity:0.9;}}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;
+    backdrop-filter:blur(12px);
+    background:rgba(10,14,26,0.55);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-mark{font-family:var(--mono);font-size:13px;letter-spacing:0.08em;color:var(--cyan);display:flex;align-items:center;gap:8px;}
+  .nav-mark::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);}
+  .nav-links a{text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:var(--amber-soft);}
+  @media (max-width:640px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:140px 28px 80px;position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--amber-soft);margin-bottom:28px;opacity:0;animation:fadeUp .8s ease forwards .1s;
+  }
+  .orb-stage{
+    width:220px;height:220px;position:relative;margin-bottom:36px;
+    opacity:0;animation:fadeUp 1s ease forwards .25s;
+    perspective:600px;
+  }
+  #byte-orb{
+    width:100%;height:100%;border-radius:50%;position:relative;cursor:pointer;
+    background:radial-gradient(circle at 32% 28%, #fdeecb, var(--amber-soft) 28%, var(--amber) 55%, #b3691a 100%);
+    box-shadow:
+      0 0 60px rgba(242,169,59,0.35),
+      0 0 120px rgba(79,209,197,0.15),
+      inset -14px -14px 30px rgba(0,0,0,0.35),
+      inset 10px 10px 24px rgba(255,255,255,0.25);
+    animation:float 5s ease-in-out infinite;
+    transition:transform .15s ease-out;
+  }
+  #byte-orb .eyes{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);display:flex;gap:26px;}
+  #byte-orb .eye{width:14px;height:14px;background:#1a1305;border-radius:50%;animation:blink 4.5s infinite;}
+  #byte-orb .mouth{
+    position:absolute;top:62%;left:50%;transform:translate(-50%,-50%);
+    width:26px;height:6px;border-radius:6px;background:#1a1305;opacity:0.85;
+    transition:all .12s ease;
+  }
+  #byte-orb.talking .mouth{animation:talk .3s ease-in-out infinite;}
+  #byte-orb.thinking{animation:float 5s ease-in-out infinite, pulse 1s ease-in-out infinite;}
+  .ring{
+    position:absolute;inset:-18px;border-radius:50%;border:1px solid var(--cyan-dim);opacity:0.5;
+    animation:spin 14s linear infinite;
+  }
+  .ring::before{content:'';position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+  .ring.r2{inset:-34px;animation-duration:22s;animation-direction:reverse;opacity:0.25;}
+
+  @keyframes float{0%,100%{transform:translateY(0) rotateY(0deg);}50%{transform:translateY(-14px) rotateY(6deg);}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}96%{transform:scaleY(0.1);}}
+  @keyframes talk{0%,100%{transform:translate(-50%,-50%) scaleY(1);}50%{transform:translate(-50%,-50%) scaleY(2.4);}}
+  @keyframes pulse{0%,100%{filter:brightness(1);}50%{filter:brightness(1.25);}}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  h1.title{
+    font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;
+    letter-spacing:-0.02em;
+    opacity:0;animation:fadeUp .9s ease forwards .4s;
+  }
+  h1.title .accent{color:var(--amber);}
+  .subtitle{
+    font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:560px;margin:20px auto 0;
+    opacity:0;animation:fadeUp .9s ease forwards .55s;
+  }
+  .hero-cta{
+    display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;justify-content:center;
+    opacity:0;animation:fadeUp .9s ease forwards .7s;
+  }
+  .btn{
+    font-family:var(--body);font-weight:600;font-size:14.5px;padding:13px 26px;border-radius:30px;
+    cursor:pointer;border:1px solid transparent;transition:transform .18s ease, box-shadow .18s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--amber);color:#1a1305;box-shadow:0 8px 24px rgba(242,169,59,0.25);}
+  .btn-primary:hover{box-shadow:0 10px 30px rgba(242,169,59,0.4);}
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  .scroll-hint{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:11px;color:var(--muted-2);letter-spacing:0.1em;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    opacity:0;animation:fadeUp .9s ease forwards 1s;
+  }
+  .scroll-hint .line{width:1px;height:26px;background:linear-gradient(var(--muted-2),transparent);animation:scrollDown 1.8s ease-in-out infinite;}
+  @keyframes scrollDown{0%{opacity:0;transform:scaleY(0);}50%{opacity:1;}100%{opacity:0;transform:scaleY(1);}}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 0;position:relative;}
+  .section-head{margin-bottom:56px;}
+  .eyebrow-sm{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;}
+  h2.section-title{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-0.01em;}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--muted);font-size:15.5px;margin-bottom:16px;max-width:52ch;}
+  .about-text p strong{color:var(--text);font-weight:600;}
+  .fact-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .fact{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .fact-k{font-family:var(--mono);color:var(--muted-2);}
+  .fact-v{color:var(--text);text-align:right;}
+
+  /* ---------- SKILLS (orbit) ---------- */
+  .skills-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:800px){.skills-wrap{grid-template-columns:1fr;}}
+  .skill-card{
+    border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:linear-gradient(160deg,var(--bg-2),var(--bg-3));
+    transition:border-color .2s, transform .2s;
+  }
+  .skill-card:hover{border-color:var(--cyan-dim);transform:translateY(-3px);}
+  .skill-card h3{font-family:var(--display);font-size:15px;font-weight:600;color:var(--amber-soft);margin-bottom:12px;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{
+    font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:8px;
+    background:rgba(79,209,197,0.08);border:1px solid rgba(79,209,197,0.2);color:var(--cyan);
+  }
+
+  /* ---------- EXPERIENCE (terminal log) ---------- */
+  .terminal{
+    border:1px solid var(--line);border-radius:14px;background:var(--bg-2);overflow:hidden;
+  }
+  .terminal-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-3);}
+  .terminal-bar span{width:10px;height:10px;border-radius:50%;}
+  .terminal-bar span:nth-child(1){background:#e5645c;}
+  .terminal-bar span:nth-child(2){background:#e6b450;}
+  .terminal-bar span:nth-child(3){background:#5cc86a;}
+  .terminal-bar .path{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--muted-2);}
+  .terminal-body{padding:26px 28px;font-family:var(--mono);}
+  .job{margin-bottom:34px;}
+  .job:last-child{margin-bottom:0;}
+  .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px;}
+  .job-role{color:var(--amber-soft);font-size:14.5px;font-weight:500;}
+  .job-role .prompt{color:var(--cyan);}
+  .job-meta{color:var(--muted-2);font-size:12.5px;}
+  .job ul{list-style:none;padding-left:0;}
+  .job li{color:var(--muted);font-size:13.2px;line-height:1.7;padding-left:18px;position:relative;margin-bottom:6px;}
+  .job li::before{content:'›';position:absolute;left:0;color:var(--cyan-dim);}
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  @media (max-width:760px){.project-grid{grid-template-columns:1fr;}}
+  .pcard{
+    border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg-2);
+    display:flex;flex-direction:column;gap:12px;transition:border-color .2s, transform .2s;
+  }
+  .pcard:hover{border-color:rgba(242,169,59,0.4);transform:translateY(-3px);}
+  .pcard .pnum{font-family:var(--mono);font-size:11.5px;color:var(--muted-2);}
+  .pcard h3{font-family:var(--display);font-size:19px;font-weight:600;}
+  .pcard p{color:var(--muted);font-size:13.8px;}
+  .pcard .tag-row{margin-top:auto;padding-top:8px;}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .badge-row{display:flex;flex-wrap:wrap;gap:14px;}
+  .badge{
+    display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;background:var(--bg-2);flex:1 1 260px;
+  }
+  .badge .medal{
+    width:38px;height:38px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;
+    background:conic-gradient(from 180deg, var(--amber), var(--amber-soft), var(--amber));color:#1a1305;
+  }
+  .badge p{font-size:13.5px;color:var(--muted);}
+  .badge strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    border:1px solid var(--line);border-radius:20px;padding:56px;text-align:center;
+    background:radial-gradient(ellipse at 50% 0%, rgba(79,209,197,0.08), transparent 60%), var(--bg-2);
+  }
+  .contact-box h2{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:16px;}
+  .contact-box p{color:var(--muted);max-width:44ch;margin:0 auto 30px;}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{padding:36px 28px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted-2);border-top:1px solid var(--line);}
+
+  /* ---------- CHAT WIDGET ---------- */
+  #chat-toggle{
+    position:fixed;bottom:26px;right:26px;z-index:60;
+    width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;
+    background:radial-gradient(circle at 32% 28%, #fdeecb, var(--amber-soft) 28%, var(--amber) 55%, #b3691a 100%);
+    box-shadow:0 8px 26px rgba(242,169,59,0.4);
+    display:flex;align-items:center;justify-content:center;
+    animation:float 5s ease-in-out infinite;
+    transition:transform .2s;
+  }
+  #chat-toggle:hover{transform:scale(1.08);}
+  #chat-toggle .mini-eyes{display:flex;gap:8px;}
+  #chat-toggle .mini-eyes span{width:6px;height:6px;background:#1a1305;border-radius:50%;}
+  #chat-dot{
+    position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--cyan);
+    border:2px solid var(--bg);
+  }
+
+  #chat-panel{
+    position:fixed;bottom:26px;right:26px;z-index:70;
+    width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 100px);
+    background:var(--bg-2);border:1px solid var(--line-strong);border-radius:20px;
+    display:none;flex-direction:column;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  }
+  #chat-panel.open{display:flex;animation:panelIn .25s ease;}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(0.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+  .chat-head{
+    display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);
+    background:var(--bg-3);
+  }
+  .chat-head .mini-orb{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%, #fdeecb, var(--amber-soft) 28%, var(--amber) 55%, #b3691a 100%);flex-shrink:0;}
+  .chat-head .who{flex:1;}
+  .chat-head .who strong{display:block;font-size:14.5px;}
+  .chat-head .who span{font-family:var(--mono);font-size:11px;color:var(--cyan);}
+  .chat-head button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px;}
+  .chat-head button:hover{color:var(--text);}
+
+  .chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;}
+  .msg{max-width:85%;font-size:13.8px;line-height:1.55;padding:11px 14px;border-radius:14px;}
+  .msg.bot{align-self:flex-start;background:var(--bg-3);border:1px solid var(--line);border-bottom-left-radius:4px;}
+  .msg.user{align-self:flex-end;background:rgba(79,209,197,0.14);border:1px solid rgba(79,209,197,0.25);border-bottom-right-radius:4px;}
+  .msg.typing{display:flex;gap:4px;align-items:center;padding:14px;}
+  .msg.typing span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:typingDot 1.2s infinite;}
+  .msg.typing span:nth-child(2){animation-delay:.2s;}
+  .msg.typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingDot{0%,60%,100%{opacity:0.25;}30%{opacity:1;}}
+
+  .chat-suggest{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px;}
+  .chip{
+    font-family:var(--body);font-size:11.8px;padding:7px 12px;border-radius:20px;border:1px solid var(--line-strong);
+    background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;
+  }
+  .chip:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  .chat-input-row{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line);align-items:center;}
+  .chat-input-row input{
+    flex:1;background:var(--bg-3);border:1px solid var(--line-strong);border-radius:24px;
+    padding:11px 16px;color:var(--text);font-family:var(--body);font-size:13.5px;
+  }
+  .chat-input-row input:focus{outline:none;border-color:var(--cyan);}
+  .icon-btn{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:var(--bg-3);
+    color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:all .15s;
+  }
+  .icon-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+  .icon-btn.active{background:var(--amber);border-color:var(--amber);color:#1a1305;animation:pulse 1s ease-in-out infinite;}
+  .icon-btn.send{background:var(--amber);border-color:var(--amber);color:#1a1305;}
+  .icon-btn.send:hover{opacity:0.85;color:#1a1305;}
+  .icon-btn svg{width:16px;height:16px;}
+
+  .voice-note{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);padding:0 18px 10px;text-align:center;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="nav-mark">STEVEN.SAAD</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="btn btn-ghost" style="padding:9px 18px;font-size:13px;" onclick="openChat()">Chat with Byte</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="eyebrow">Abu Dhabi, UAE · AI &amp; LLM Engineer</div>
+  <div class="orb-stage">
+    <div class="ring"></div>
+    <div class="ring r2"></div>
+    <div id="byte-orb" onclick="openChat()">
+      <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+      <div class="mouth"></div>
+    </div>
+  </div>
+  <h1 class="title">Steven Waheed Saad<br><span class="accent">builds AI that talks back.</span></h1>
+  <p class="subtitle">I design and ship conversational agents, RAG pipelines, and the backend systems that carry them — currently at Aqary International Group, and on a handful of ventures of my own.</p>
+  <div class="hero-cta">
+    <button class="btn btn-primary" onclick="openChat()">💬 Talk to Byte, my AI</button>
+    <a href="#projects" class="btn btn-ghost">See the work</a>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head reveal">
+      <div class="eyebrow-sm">01 · About</div>
+      <h2 class="section-title">The short version</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p><strong>Three-plus years</strong> turning language models into things that actually run in production — not demos. My days split between LLM orchestration (LangChain, GPT-4, Gemini), the RAG and vector-search layers underneath, and the FastAPI/Django backbones that keep it all fast under real traffic.</p>
+        <p>At <strong>Aqary International Group</strong> I architect the conversational AI and semantic search that power real-estate lead handling across WhatsApp — agents that remember context, retrieve the right property documents, and hand off cleanly when they should.</p>
+        <p>Outside the day job, I freelance on backend and AI systems, and co-host <strong>Speak English with SteFee</strong>, an English-learning podcast — which is exactly why I've also automated most of its content pipeline.</p>
+      </div>
+      <div class="fact-list">
+        <div class="fact"><span class="fact-k">location</span><span class="fact-v">Abu Dhabi, UAE</span></div>
+        <div class="fact"><span class="fact-k">role</span><span class="fact-v">AI/LLM Engineer &amp; Backend Developer</span></div>
+        <div class="fact"><span class="fact-k">current</span><span class="fact-v">Aqary International Group</span></div>
+        <div class="fact"><span class="fact-k">education</span><span class="fact-v">B.Sc. CS, Assiut University</span></div>
+        <div class="fact"><span class="fact-k">honors</span><span class="fact-v">Summa Cum Laude · 3.5/4.0</span></div>
+        <div class="fact"><span class="fact-k">languages</span><span class="fact-v">English, Arabic (native)</span></div>
+        <div class="fact"><span class="fact-k">contact</span><span class="fact-v">stevesaad35@gmail.com</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head reveal">
+      <div class="eyebrow-sm">02 · Skills</div>
+      <h2 class="section-title">The stack behind the agents</h2>
+    </div>
+    <div class="skills-wrap reveal">
+      <div class="skill-card">
+        <h3>Generative AI &amp; LLMs</h3>
+        <div class="tag-row">
+          <span class="tag">LangChain</span><span class="tag">GPT-4</span><span class="tag">Gemini</span>
+          <span class="tag">LlamaIndex</span><span class="tag">RAG</span><span class="tag">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>NLP &amp; Machine Learning</h3>
+        <div class="tag-row">
+          <span class="tag">HF Transformers</span><span class="tag">Sentiment Analysis</span>
+          <span class="tag">Text Classification</span><span class="tag">Recommenders</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Vector Search</h3>
+        <div class="tag-row">
+          <span class="tag">pgvector</span><span class="tag">ChromaDB</span><span class="tag">Pinecone</span>
+          <span class="tag">text-embedding-3</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Core Backend</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Django</span>
+          <span class="tag">Flask</span><span class="tag">Celery</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="tag-row">
+          <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span><span class="tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Auth &amp; Security</h3>
+        <div class="tag-row">
+          <span class="tag">JWT</span><span class="tag">OAuth 2.0</span><span class="tag">RBAC</span><span class="tag">Rate Limiting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head reveal">
+      <div class="eyebrow-sm">03 · Experience</div>
+      <h2 class="section-title">Where the work happened</h2>
+    </div>
+    <div class="terminal reveal">
+      <div class="terminal-bar"><span></span><span></span><span></span><span class="path">~/steven/career-log</span></div>
+      <div class="terminal-body">
+        <div class="job">
+          <div class="job-head">
+            <div class="job-role"><span class="prompt">$</span> Backend &amp; AI Engineer · Aqary International Group</div>
+            <div class="job-meta">Jan 2024 — Present · Abu Dhabi</div>
+          </div>
+          <ul>
+            <li>Built conversational agents in LangChain handling multi-turn WhatsApp lead conversations with tool-calling and memory.</li>
+            <li>Shipped RAG pipelines over pgvector for property-document retrieval, cutting hallucinations.</li>
+            <li>Deployed Hugging Face pipelines for sentiment analysis and multi-label listing classification.</li>
+            <li>Replaced keyword search with OpenAI-embedding semantic search for property matching.</li>
+            <li>Optimized FastAPI/Django services and Redis caching — 35% faster response times at scale.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-head">
+            <div class="job-role"><span class="prompt">$</span> Freelance AI &amp; Backend Developer · Self-employed</div>
+            <div class="job-meta">Dec 2024 — Present · Remote</div>
+          </div>
+          <ul>
+            <li>Built Prompt2DB — natural language to production database schema, migrations, and seed data.</li>
+            <li>Ran provider-agnostic prompt chains over OpenRouter for model-flexible orchestration.</li>
+            <li>Offloaded LLM generation to async Celery/Redis queues, keeping endpoints under 300ms.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head reveal">
+      <div class="eyebrow-sm">04 · Projects</div>
+      <h2 class="section-title">Things I've built end to end</h2>
+    </div>
+    <div class="project-grid reveal">
+      <div class="pcard">
+        <div class="pnum">2024–2025</div>
+        <h3>Knowrithm</h3>
+        <p>Enterprise multi-tenant AI agent platform, with type-safe Python &amp; TypeScript SDKs and an admin CLI — cutting developer integration time by 60%.</p>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">Next.js</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pnum">2024</div>
+        <h3>Prompt2DB</h3>
+        <p>Converts natural-language instructions into compiled database schemas and mock data, via a multi-agent architecture with HITL checkpoints and SSE streaming.</p>
+        <div class="tag-row"><span class="tag">FastAPI</span><span class="tag">Celery</span><span class="tag">Redis</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pnum">2025</div>
+        <h3>AI Auto-Responder</h3>
+        <p>Production auto-responder for Facebook &amp; Instagram DMs, wired through Meta's webhook system and Gemini 2.0 Flash for the SteFee Podcast page.</p>
+        <div class="tag-row"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">PostgreSQL</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pnum">2025</div>
+        <h3>Social Media Middleware</h3>
+        <p>Cross-platform post publishing &amp; scheduling for Facebook, Instagram, YouTube, and TikTok, built on a clean platform-adapter pattern.</p>
+        <div class="tag-row"><span class="tag">Celery</span><span class="tag">Python</span><span class="tag">Adapters</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pnum">2025</div>
+        <h3>AI Job Application System</h3>
+        <p>n8n-based pipeline that scrapes job boards, parses CVs, drafts cover letters with Gemini, auto-detects ATS forms, and reports back over Telegram.</p>
+        <div class="tag-row"><span class="tag">n8n</span><span class="tag">Gemini</span><span class="tag">Automation</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pnum">Ongoing</div>
+        <h3>Speak English with SteFee</h3>
+        <p>Co-hosted English-learning podcast with an automated content pipeline — Veo/Google Flow video prompts and platform-tuned copy for every episode.</p>
+        <div class="tag-row"><span class="tag">Content Automation</span><span class="tag">Veo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="section-head reveal">
+      <div class="eyebrow-sm">05 · Achievements</div>
+      <h2 class="section-title">Hackathons &amp; competitions</h2>
+    </div>
+    <div class="badge-row reveal">
+      <div class="badge"><div class="medal">1st</div><p><strong>Smart Identity Hackathon</strong>Smart Identity Track</p></div>
+      <div class="badge"><div class="medal">2nd</div><p><strong>Google Solution Challenge</strong>Global hackathon</p></div>
+      <div class="badge"><div class="medal">3rd</div><p><strong>Solve X Hackathon</strong>Biological Science Track</p></div>
+      <div class="badge"><div class="medal">T15</div><p><strong>ISEIC</strong>International Software Competition, Finalist</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box reveal">
+      <h2>Building something with LLMs?</h2>
+      <p>I'm always up for interesting AI/backend problems — or just talk to Byte below, he knows my whole resume.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:stevesaad35@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/stevensaad11" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Stevenwaheed" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Steven Waheed Saad · Abu Dhabi, UAE · built with an AI agent, naturally</footer>
+
+<!-- CHAT WIDGET -->
+<button id="chat-toggle" onclick="openChat()" aria-label="Chat with Byte">
+  <div id="chat-dot"></div>
+  <div class="mini-eyes"><span></span><span></span></div>
+</button>
+
+<div id="chat-panel" role="dialog" aria-label="Chat with Byte">
+  <div class="chat-head">
+    <div class="mini-orb"></div>
+    <div class="who"><strong>Byte</strong><span>Steven's AI guide · online</span></div>
+    <button onclick="closeChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chat-body"></div>
+  <div class="chat-suggest" id="chat-suggest">
+    <button class="chip" onclick="sendSuggested(this)">What does Steven do at Aqary?</button>
+    <button class="chip" onclick="sendSuggested(this)">Tell me about Knowrithm</button>
+    <button class="chip" onclick="sendSuggested(this)">What's his tech stack?</button>
+  </div>
+  <div class="voice-note" id="voice-note" style="display:none;">Listening… speak now</div>
+  <div class="chat-input-row">
+    <button class="icon-btn" id="mic-btn" onclick="toggleMic()" aria-label="Voice input" title="Talk instead of type">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <input type="text" id="chat-input" placeholder="Ask Byte about Steven…" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="icon-btn send" onclick="sendMessage()" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ---------------- background stars ---------------- */
+(function(){
+  const container = document.getElementById('stars');
+  const count = window.innerWidth < 700 ? 40 : 90;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    s.style.opacity = Math.random()*0.6+0.1;
+    container.appendChild(s);
+  }
+})();
+
+/* ---------------- scroll reveal ---------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------------- orb parallax ---------------- */
+const orb = document.getElementById('byte-orb');
+document.addEventListener('mousemove', (e)=>{
+  const x = (e.clientX/window.innerWidth - 0.5) * 14;
+  const y = (e.clientY/window.innerHeight - 0.5) * 14;
+  orb.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+
+/* ---------------- chat state ---------------- */
+const chatBody = document.getElementById('chat-body');
+const chatPanel = document.getElementById('chat-panel');
+const chatSuggest = document.getElementById('chat-suggest');
+let conversation = [];
+let hasGreeted = false;
+
+const SYSTEM_PROMPT = `You are "Byte", a warm, upbeat, slightly witty AI companion embedded in the personal portfolio website of Steven Waheed Saad. You speak ABOUT Steven in third person, like a proud friend/colleague showing off his work — never pretend to literally be Steven.
+
+Keep replies SHORT: 2-4 sentences, conversational, no markdown headers or bullet lists (this is a spoken/chat interface). You can use at most one short list of 2-3 items with dashes if truly needed. Never end every message with a question.
+
+Here is everything you know about Steven, grounded strictly in his real resume — do not invent facts beyond this:
+
+STEVEN WAHEED SAAD — AI & LLM Engineer / Backend Developer, based in Abu Dhabi, UAE.
+Contact: stevesaad35@gmail.com, linkedin.com/in/stevensaad11, github.com/Stevenwaheed.
+3+ years of experience building production LLM and backend systems.
+
+CURRENT ROLE: Backend & AI Engineer at Aqary International Group (Jan 2024–present, Abu Dhabi). Architects conversational AI agents in LangChain for WhatsApp lead handling with tool-calling and memory. Builds RAG pipelines using pgvector for property document retrieval. Deploys Hugging Face pipelines for sentiment analysis and multi-label listing classification. Built semantic search with OpenAI embeddings replacing keyword search. Built an AI QA system analyzing lead drop-off patterns. Built CRM recommendation services ranking properties by user preference. Optimized FastAPI/Django backends and Redis caching, cutting response times ~35% across millions of records. Integrated Zoho CRM webhooks for 20+ sales agents (40% efficiency gain). Built bi-directional XML sync with Bayut and Property Finder. Implemented JWT/OAuth2/RBAC auth. Manages Docker/Kubernetes deployments on Azure.
+
+FREELANCE: Self-employed AI & Backend Developer (Dec 2024–present, remote). Built Prompt2DB (a.k.a. Prompt-to-Schema), converting natural language into database schemas, migrations, and mock data — multi-agent architecture with human-in-the-loop checkpoints and SSE streaming. Runs provider-agnostic prompt chains via OpenRouter. Uses Celery/Redis to offload LLM generation, keeping endpoints under 300ms. Also built a production e-banking backend (Flask/PostgreSQL) handling 1,000+ daily transactions, and a B2B purchase-order platform with approval workflows.
+
+KEY PROJECTS:
+- Knowrithm: enterprise multi-tenant AI agent SaaS platform. Built type-safe Python & TypeScript SDKs plus an admin CLI (interactive wizards, JSON/CSV/YAML output), cutting developer integration time by 60%. Uses AWS EC2/S3 and MinIO for hybrid storage. Currently also building its marketing website (Next.js/Vercel/FastAPI).
+- AI Auto-Responder: production FastAPI/Celery/Redis/PostgreSQL system using Gemini 2.0 Flash to auto-reply to Facebook & Instagram DMs for the SteFee Podcast page, with full Meta Developer Portal webhook integration.
+- Social Media Middleware: multi-platform post publishing/scheduling tool for Facebook, Instagram, YouTube, TikTok using a platform-adapter pattern; debugged issues including a Celery worker import failure.
+- AI Job Application System: built in n8n (v3, v4) — scrapes multiple job boards, parses CVs and drafts cover letters with Gemini, auto-detects ATS forms, controlled via Telegram bot, with cross-run deduplication.
+- Orihist: AI podcast/video generation SaaS with a multi-stage pipeline from script to social publishing.
+- CRM-to-PBX sync backend (Flask): fixed a Meilisearch pagination ceiling with a hybrid DB keyset cursor + Meilisearch strategy.
+
+PODCAST: Co-hosts "Speak English with SteFee" (@stefeepodcast), an English-learning podcast, across Instagram, TikTok, Facebook, and YouTube. Writes animated video prompts for Veo/Google Flow (9:16 and 16:9) and platform-specific social copy for episodes.
+
+FIVERR: Offers AI Chatbot Development as an LLM engineer — multi-platform bot deployment across WhatsApp, Telegram, Instagram, Facebook Messenger, and websites.
+
+SKILLS: LangChain, GPT-4 (function calling, embeddings), Gemini, LlamaIndex, OpenRouter, Hugging Face Transformers, pgvector, ChromaDB, Pinecone, Python (expert), FastAPI, Flask, Django (DRF), Celery, Redis, Pydantic, PostgreSQL, MySQL, SQLAlchemy, AWS (EC2/S3/Lambda/RDS), Azure, Docker, Kubernetes, GitHub Actions CI/CD, JWT/OAuth2/RBAC, Zoho CRM API, n8n.
+
+EDUCATION: B.Sc. Computer Science, Assiut University, graduated July 2023, Summa Cum Laude (GPA 3.5/4.0). Focus: AI, ML, advanced algorithms, NLP. Competitive programmer on Codeforces and ECPC.
+
+AWARDS: 1st Place – Smart Identity Hackathon (Smart Identity Track). 2nd Place – Google Solution Challenge Hackathon. 3rd Place – Solve X Hackathon (Biological Science Track). Finalist (Top 15) – ISEIC International Software Competition.
+
+LANGUAGES: English (professional), Arabic (native).
+
+If asked something outside this info (personal opinions, unrelated topics, anything not covered above), gently say you only know Steven's professional side and steer back, or suggest they email him directly at stevesaad35@gmail.com.`;
+
+function openChat(){
+  chatPanel.classList.add('open');
+  if(!hasGreeted){
+    hasGreeted = true;
+    addMessage('bot', "Hey! I'm Byte 👋 — I live inside Steven's portfolio and I know his whole resume, projects, and stack. Type a question or hit the mic to talk to me.");
+  }
+  document.getElementById('chat-input').focus();
+}
+function closeChat(){ chatPanel.classList.remove('open'); }
+
+function addMessage(role, text){
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.textContent = text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+
+function addTyping(){
+  const div = document.createElement('div');
+  div.className = 'msg bot typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+
+function setOrbState(state){
+  // state: 'idle' | 'thinking' | 'talking'
+  orb.classList.remove('thinking','talking');
+  document.getElementById('chat-toggle').classList.remove('active');
+  if(state === 'thinking'){ orb.classList.add('thinking'); }
+  if(state === 'talking'){ orb.classList.add('talking'); }
+}
+
+async function sendMessage(){
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  chatSuggest.style.display = 'none';
+  addMessage('user', text);
+  conversation.push({role:'user', content:text});
+  input.value = '';
+  await getReply();
+}
+
+function sendSuggested(btn){
+  const text = btn.textContent;
+  chatSuggest.style.display = 'none';
+  addMessage('user', text);
+  conversation.push({role:'user', content:text});
+  getReply();
+}
+
+async function getReply(){
+  const typingEl = addTyping();
+  setOrbState('thinking');
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 300,
+        system: SYSTEM_PROMPT,
+        messages: conversation
+      })
+    });
+    const data = await response.json();
+    const textBlocks = (data.content || []).filter(b => b.type === 'text').map(b => b.text);
+    const reply = textBlocks.join('\n').trim() || "Hmm, I lost my train of thought — mind asking that again?";
+    typingEl.remove();
+    addMessage('bot', reply);
+    conversation.push({role:'assistant', content:reply});
+    speak(reply);
+  }catch(err){
+    typingEl.remove();
+    addMessage('bot', "My connection glitched for a second. Try asking again, or email Steven directly at stevesaad35@gmail.com.");
+    setOrbState('idle');
+    console.error('Chat error:', err);
+  }
+}
+
+/* ---------------- voice output (TTS) ---------------- */
+function speak(text){
+  if(!('speechSynthesis' in window)){ setOrbState('idle'); return; }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 1.02;
+  utter.pitch = 1.05;
+  utter.onstart = ()=> setOrbState('talking');
+  utter.onend = ()=> setOrbState('idle');
+  utter.onerror = ()=> setOrbState('idle');
+  window.speechSynthesis.speak(utter);
+}
+
+/* ---------------- voice input (STT) ---------------- */
+let recognition = null;
+let listening = false;
+const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SpeechRecognitionAPI){
+  recognition = new SpeechRecognitionAPI();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = 'en-US';
+  recognition.onresult = (event)=>{
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('chat-input').value = transcript;
+    sendMessage();
+  };
+  recognition.onend = ()=>{
+    listening = false;
+    document.getElementById('mic-btn').classList.remove('active');
+    document.getElementById('voice-note').style.display = 'none';
+  };
+  recognition.onerror = ()=>{
+    listening = false;
+    document.getElementById('mic-btn').classList.remove('active');
+    document.getElementById('voice-note').style.display = 'none';
+  };
+}
+
+function toggleMic(){
+  if(!recognition){
+    addMessage('bot', "Voice input isn't supported in this browser — try Chrome, or just type your question!");
+    return;
+  }
+  if(listening){
+    recognition.stop();
+    return;
+  }
+  listening = true;
+  document.getElementById('mic-btn').classList.add('active');
+  document.getElementById('voice-note').style.display = 'block';
+  try{ recognition.start(); } catch(e){ /* already started guard */ }
+}
+</script>
+</body>
+</html>
