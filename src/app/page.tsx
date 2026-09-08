@@ -147,28 +147,36 @@ export default function Home() {
 
   const projects = [
     {
-      year: "2024–2025",
+      year: "Sep 2025–Present",
       title: "Knowrithm",
-      shortDesc: "Enterprise multi-tenant AI agent platform, with type-safe Python & TypeScript SDKs and an admin CLI — cutting developer integration time by 60%.",
-      longDesc: "Enterprise architecture built with Flask, PostgreSQL, and Redis. Features a multi-tenant data isolation model and a 5-tier Celery priority queue for handling massive jobs like website crawling and OCR document parsing without blocking the main event loop.",
+      shortDesc: "A multi-LLM AI agent platform allowing businesses to connect OpenAI, Anthropic, Gemini, or Mistral keys to grounded conversational agents.",
+      longDesc: "Independently built the full stack: data ingestion/RAG layer, PostgreSQL/pgvector semantic search, model-routing layer, and native Python & TypeScript SDKs. Self-hosted on personal infrastructure via Docker, MinIO, and Grafana/Loki.",
       url: "knowrithm.org",
-      tags: ["Python", "TypeScript", "Next.js"]
+      tags: ["FastAPI", "LangChain", "pgvector"]
     },
     {
-      year: "2024",
+      year: "Jan 2026–Present",
       title: "Prompt2DB",
-      shortDesc: "Converts natural-language instructions into compiled database schemas and mock data, via a multi-agent architecture with HITL checkpoints and SSE streaming.",
-      longDesc: "Backend orchestrated with FastAPI, Celery, and Redis for async LLM generation. Utilizes a multi-agent design with Human-in-the-Loop checkpoints and real-time Server-Sent Events (SSE) streaming back to a React frontend.",
+      shortDesc: "Co-building an AI system that converts natural-language instructions into database schemas, migrations, and mock data.",
+      longDesc: "Owning the FastAPI backend and async processing layer, offloading schema generation and multi-table evaluation to Celery/Redis task queues to keep API responses under 300ms. Containerized the system with Docker Compose.",
       url: "api.prompt2db.com",
       tags: ["FastAPI", "Celery", "Redis"]
     },
     {
+      year: "Feb 2026–Present",
+      title: "Orihist Pipeline",
+      shortDesc: "Building the podcast-generation pipeline for Orihist, an AI video and podcast creation platform.",
+      longDesc: "Developing the backend service that turns generated scripts into multi-speaker audio output, utilizing Python and various audio/script processing pipelines.",
+      url: "orihist.com",
+      tags: ["Python", "Audio Processing"]
+    },
+    {
       year: "2025",
       title: "AI Auto-Responder",
-      shortDesc: "Production auto-responder for Facebook & Instagram DMs, wired through Meta's webhook system and Gemini 2.0 Flash for the SteFee Podcast page.",
-      longDesc: "Built to handle strict Meta Graph API timeout windows. Uses FastAPI to instantly ack webhooks, then pushes tasks to Celery. Gemini 2.0 Flash generation and conversation state run entirely out of Redis to prevent DB bottlenecks.",
+      shortDesc: "Production auto-responder for Facebook & Instagram DMs, wired through Meta's webhook system and Gemini 2.0 Flash.",
+      longDesc: "Built to handle strict Meta Graph API timeout windows. Uses FastAPI to instantly ack webhooks, then pushes tasks to Celery. Gemini 2.0 Flash generation and conversation state run out of Redis to prevent DB bottlenecks.",
       url: "auto-reply.knowrithm.org",
-      tags: ["FastAPI", "Gemini", "PostgreSQL"]
+      tags: ["FastAPI", "Gemini", "Redis"]
     },
     {
       year: "2025",
@@ -177,22 +185,6 @@ export default function Home() {
       longDesc: "Engineered using an Adapter Pattern to unify YouTube, TikTok, Facebook, and Instagram APIs. Complex media downloads, OAuth token refreshes, and delayed scheduling are orchestrated automatically via Celery ETA tasks.",
       url: "middleware.knowrithm.org",
       tags: ["Celery", "Python", "Adapters"]
-    },
-    {
-      year: "2025",
-      title: "Visionary",
-      shortDesc: "Frontend UI for AI video/image generation workflows with badge, spinner, and progress step pipelines.",
-      longDesc: "React and TypeScript frontend that gracefully handles long-running generation tasks via active polling pipelines. Features custom UI components like Job Drawers and Step Pipelines.",
-      url: "visionary.orihist.com",
-      tags: ["React", "TypeScript", "Tailwind"]
-    },
-    {
-      year: "Ongoing",
-      title: "Speak English with SteFee",
-      shortDesc: "Co-hosted English-learning podcast with an automated content pipeline — Veo/Google Flow video prompts and platform-tuned copy for every episode.",
-      longDesc: "An automated pipeline that dramatically reduces content production time. Utilizes LLMs and Veo/Google Flow to procedurally generate video scripts, visual prompts, and platform-specific social media copy.",
-      url: "orihist.com",
-      tags: ["Content Automation", "Veo"]
     }
   ];
 
@@ -243,7 +235,7 @@ export default function Home() {
 
       {/* HERO */}
       <header className="hero">
-        <div className="eyebrow">Abu Dhabi, UAE · AI &amp; LLM Engineer</div>
+        <div className="eyebrow">Assiut, Egypt · BACKEND ENGINEER — AI &amp; LLM SYSTEMS</div>
         <div className="orb-stage">
           <div className="ring"></div>
           <div className="ring r2"></div>
@@ -285,21 +277,21 @@ export default function Home() {
           </div>
           <div className="about-grid reveal">
             <div className="about-text">
-              <p><strong>Three-plus years</strong> turning language models into things that actually run in production — not demos. My days split between LLM orchestration (LangChain, GPT-4, Gemini), the RAG and vector-search layers underneath, and the FastAPI/Django backbones that keep it all fast under real traffic.</p>
-              <p>At <strong>Aqary International Group</strong> I architect the conversational AI and semantic search that power real-estate lead handling across WhatsApp — agents that remember context, retrieve the right property documents, and hand off cleanly when they should.</p>
-              <p>Outside the day job, I freelance on backend and AI systems, and co-host <strong>Speak English with SteFee</strong>, an English-learning podcast — which is exactly why I've also automated most of its content pipeline.</p>
+              <p><strong>Three-plus years</strong> turning language models into things that actually run in production — not demos. My days split between LLM orchestration (LangChain, GPT-4, Gemini), the RAG and vector-search layers underneath, and the FastAPI/Flask backbones that keep it all fast under real traffic.</p>
+              <p>At <strong>Aqary International Group</strong> I contribute to the core internal CRM and HR platforms, and own the company's AI-driven lead automation — building LangChain conversational agents and pgvector RAG pipelines.</p>
+              <p>Outside the day job, I independently designed, built, and operate <strong>Knowrithm</strong> (a multi-LLM AI agent platform) and freelance on backend systems like e-banking platforms and podcast-generation pipelines for <strong>Orihist</strong>.</p>
               <div style={{ marginTop: '24px' }}>
-                <a href="/Steven_Saad_AI_Engineer_Resume.pdf" target="_blank" className="btn btn-ghost" style={{ padding: "8px 16px", fontSize: "13px" }}>📄 View AI Engineer CV</a>
+                <a href="/Steven_Saad_Resume.pdf" target="_blank" className="btn btn-ghost" style={{ padding: "8px 16px", fontSize: "13px" }}>📄 View Resume</a>
               </div>
             </div>
             <div className="fact-list">
               <div className="fact">
                 <span className="fact-k">location</span>
-                <span className="fact-v">Abu Dhabi, UAE</span>
+                <span className="fact-v">Assiut, Egypt</span>
               </div>
               <div className="fact">
                 <span className="fact-k">role</span>
-                <span className="fact-v">AI/LLM Engineer &amp; Backend Developer</span>
+                <span className="fact-v">Backend Engineer — AI &amp; LLM Systems</span>
               </div>
               <div className="fact">
                 <span className="fact-k">current</span>
@@ -318,8 +310,12 @@ export default function Home() {
                 <span className="fact-v">English, Arabic (native)</span>
               </div>
               <div className="fact">
-                <span className="fact-k">contact</span>
+                <span className="fact-k">email</span>
                 <span className="fact-v">stevesaad35@gmail.com</span>
+              </div>
+              <div className="fact">
+                <span className="fact-k">phone</span>
+                <span className="fact-v">+201278033567</span>
               </div>
             </div>
           </div>
@@ -333,63 +329,62 @@ export default function Home() {
           </div>
           <div className="skills-wrap reveal">
             <div className="skill-card">
-              <h3>Generative AI &amp; LLMs</h3>
+              <h3>Backend &amp; APIs</h3>
+              <div className="tag-row">
+                <span className="tag">Python</span>
+                <span className="tag">FastAPI</span>
+                <span className="tag">Flask</span>
+                <span className="tag">Celery</span>
+                <span className="tag">RESTful APIs</span>
+                <span className="tag">Pydantic</span>
+              </div>
+            </div>
+            <div className="skill-card">
+              <h3>Databases &amp; Caching</h3>
+              <div className="tag-row">
+                <span className="tag">PostgreSQL</span>
+                <span className="tag">MySQL</span>
+                <span className="tag">Redis</span>
+                <span className="tag">SQLAlchemy</span>
+                <span className="tag">Query Optimization</span>
+              </div>
+            </div>
+            <div className="skill-card">
+              <h3>AI &amp; LLM Systems</h3>
               <div className="tag-row">
                 <span className="tag">LangChain</span>
-                <span className="tag">GPT-4</span>
-                <span className="tag">Gemini</span>
-                <span className="tag">LlamaIndex</span>
-                <span className="tag">RAG</span>
+                <span className="tag">GPT-4 / Gemini</span>
+                <span className="tag">RAG &amp; Memory</span>
                 <span className="tag">Prompt Engineering</span>
               </div>
             </div>
             <div className="skill-card">
-              <h3>NLP &amp; Machine Learning</h3>
-              <div className="tag-row">
-                <span className="tag">HF Transformers</span>
-                <span className="tag">Sentiment Analysis</span>
-                <span className="tag">Text Classification</span>
-                <span className="tag">Recommenders</span>
-              </div>
-            </div>
-            <div className="skill-card">
-              <h3>Vector Search</h3>
+              <h3>NLP &amp; Search</h3>
               <div className="tag-row">
                 <span className="tag">pgvector</span>
-                <span className="tag">ChromaDB</span>
-                <span className="tag">Pinecone</span>
-                <span className="tag">text-embedding-3</span>
+                <span className="tag">HF Transformers</span>
+                <span className="tag">Semantic Search</span>
+                <span className="tag">Text Classification</span>
               </div>
             </div>
             <div className="skill-card">
-              <h3>Core Backend</h3>
+              <h3>Infrastructure</h3>
               <div className="tag-row">
-                <span className="tag">Python</span>
-                <span className="tag">FastAPI</span>
-                <span className="tag">Django</span>
-                <span className="tag">Flask</span>
-                <span className="tag">Celery</span>
-                <span className="tag">Redis</span>
-                <span className="tag">PostgreSQL</span>
+                <span className="tag">Docker / Compose</span>
+                <span className="tag">Linux Admin</span>
+                <span className="tag">MinIO (S3)</span>
+                <span className="tag">Grafana + Loki</span>
+                <span className="tag">GitHub Actions</span>
               </div>
             </div>
             <div className="skill-card">
-              <h3>Cloud &amp; DevOps</h3>
+              <h3>Integrations &amp; Auth</h3>
               <div className="tag-row">
-                <span className="tag">AWS</span>
-                <span className="tag">Azure</span>
-                <span className="tag">Docker</span>
-                <span className="tag">Kubernetes</span>
-                <span className="tag">CI/CD</span>
-              </div>
-            </div>
-            <div className="skill-card">
-              <h3>Auth &amp; Security</h3>
-              <div className="tag-row">
-                <span className="tag">JWT</span>
-                <span className="tag">OAuth 2.0</span>
+                <span className="tag">Zoho CRM API</span>
+                <span className="tag">XML Feeds</span>
+                <span className="tag">Meta Graph API</span>
+                <span className="tag">JWT / OAuth 2.0</span>
                 <span className="tag">RBAC</span>
-                <span className="tag">Rate Limiting</span>
               </div>
             </div>
           </div>
@@ -414,27 +409,30 @@ export default function Home() {
                   <div className="job-role">
                     <span className="prompt">$</span> Backend &amp; AI Engineer · Aqary International Group
                   </div>
-                  <div className="job-meta">Jan 2024 — Present · Abu Dhabi</div>
+                  <div className="job-meta">Jan 2024 — Present · Hybrid — Abu Dhabi, UAE</div>
                 </div>
                 <ul>
-                  <li>Built conversational agents in LangChain handling multi-turn WhatsApp lead conversations with tool-calling and memory.</li>
-                  <li>Shipped RAG pipelines over pgvector for property-document retrieval, cutting hallucinations.</li>
-                  <li>Deployed Hugging Face pipelines for sentiment analysis and multi-label listing classification.</li>
-                  <li>Replaced keyword search with OpenAI-embedding semantic search for property matching.</li>
-                  <li>Optimized FastAPI/Django services and Redis caching — 35% faster response times at scale.</li>
+                  <li>Contribute to the backend team building ListCRM and List HRMS, developing REST APIs and data models.</li>
+                  <li>Optimized PostgreSQL/MySQL queries by eliminating N+1 patterns through SQLAlchemy eager loading, reducing API response times by ~35%.</li>
+                  <li>Built Zoho CRM integrations and bi-directional data sync pipelines for large-scale XML/REST property feeds (Bayut, Property Finder).</li>
+                  <li>Implemented JWT-based authentication with refresh token rotation, OAuth 2.0, and RBAC across clients.</li>
+                  <li>Designed a LangChain conversational agent for WhatsApp lead handling with multi-turn memory and tool-calling.</li>
+                  <li>Built a RAG pipeline using pgvector for chunking and embedding property documents to reduce hallucinations.</li>
+                  <li>Deployed Hugging Face Transformer inference pipelines for sentiment analysis and listing classification.</li>
                 </ul>
               </div>
               <div className="job">
                 <div className="job-head">
                   <div className="job-role">
-                    <span className="prompt">$</span> Freelance AI &amp; Backend Developer · Self-employed
+                    <span className="prompt">$</span> Freelance Backend Developer · Self-Employed
                   </div>
-                  <div className="job-meta">Dec 2024 — Present · Remote</div>
+                  <div className="job-meta">Jun 2025 — Present · Remote (Egypt)</div>
                 </div>
                 <ul>
-                  <li>Built Prompt2DB — natural language to production database schema, migrations, and seed data.</li>
-                  <li>Ran provider-agnostic prompt chains over OpenRouter for model-flexible orchestration.</li>
-                  <li>Offloaded LLM generation to async Celery/Redis queues, keeping endpoints under 300ms.</li>
+                  <li>Built a production-style e-banking backend with Flask and PostgreSQL handling account transfers and 1,000+ daily telemetry operations.</li>
+                  <li>Designed an asynchronous task-processing layer with Celery and Redis to isolate report generation, keeping API responses under 200ms.</li>
+                  <li>Built a B2B purchase-order management platform with hierarchical approval workflows via REST APIs.</li>
+                  <li>Wrote automated test suites with pytest and set up GitHub Actions CI pipelines for continuous testing.</li>
                 </ul>
               </div>
             </div>
@@ -517,7 +515,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>© 2026 Steven Waheed Saad · Abu Dhabi, UAE · built with an AI agent, naturally</footer>
+      <footer>© 2026 Steven Waheed Saad · Assiut, Egypt · built with an AI agent, naturally</footer>
 
       {/* CHAT WIDGET */}
       <button className="chat-toggle" onClick={openChat} aria-label="Chat with Byte" style={{ display: isChatOpen ? "none" : "flex" }}>
